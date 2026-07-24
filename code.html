@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mugilarasu | Portfolio &amp; Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "secondary": "#5a5f62",
+                    "secondary-fixed-dim": "#c3c7cb",
+                    "on-error": "#ffffff",
+                    "background": "#fcf9f8",
+                    "surface-variant": "#e5e2e1",
+                    "on-tertiary-container": "#6d7780",
+                    "primary": "#5d5f5f",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "on-tertiary-fixed-variant": "#3e4850",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-fixed-dim": "#bec8d1",
+                    "surface-container": "#f0eded",
+                    "outline": "#747878",
+                    "tertiary-container": "#ffffff",
+                    "inverse-primary": "#c6c6c7",
+                    "secondary-fixed": "#dfe3e7",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed-variant": "#454747",
+                    "on-surface": "#1c1b1b",
+                    "on-background": "#1c1b1b",
+                    "on-primary-container": "#747676",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#dae4ee",
+                    "surface-bright": "#fcf9f8",
+                    "inverse-surface": "#313030",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#ffffff",
+                    "surface-tint": "#5d5f5f",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#dce0e4",
+                    "on-surface-variant": "#444748",
+                    "on-secondary-container": "#5e6367",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-fixed-variant": "#43474b",
+                    "primary-fixed": "#e2e2e2",
+                    "outline-variant": "#c4c7c8",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#131d24",
+                    "surface": "#fcf9f8",
+                    "tertiary": "#566068",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#1a1c1c",
+                    "on-secondary-fixed": "#171c1f",
+                    "surface-container-lowest": "#ffffff",
+                    "brand-orange": "#FF8C00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "content-gap": "24px",
+                    "margin-desktop": "80px",
+                    "section-gap": "160px",
+                    "margin-mobile": "20px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "display": ["Hanken Grotesk"],
+                    "body": ["Hanken Grotesk"],
+                    "mono": ["JetBrains Mono"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        :root {
+            --reveal-x: 50%;
+            --reveal-y: 50%;
+            --reveal-radius: 0px;
+        }
+
+        body {
+            background-color: #0A0A0A;
+            overflow-x: hidden;
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .mask-container {
+            mask-image: radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y), black 100%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y), black 100%, transparent 100%);
+        }
+
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .reveal-transition {
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; overflow: visible !important; }
+            #resume-modal { 
+                position: static !important; 
+                display: block !important; 
+                background: white !important; 
+                padding: 0 !important;
+                backdrop-filter: none !important;
+            }
+            #resume-modal-content { 
+                box-shadow: none !important; 
+                border: none !important; 
+                max-width: 100% !important; 
+                margin: 0 !important;
+                transform: none !important;
+            }
+            header, main { display: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased text-white">
+<!-- Luxury Navigation -->
+<header class="fixed top-0 w-full bg-black/20 backdrop-blur-md border-b border-white/5 flex justify-between items-center px-6 md:px-margin-desktop py-4 z-[60]">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-white flex items-center justify-center rounded-sm">
+<span class="text-black font-bold text-lg">M</span>
+</div>
+<span class="font-display text-lg font-bold tracking-tight hidden sm:block">Mugilarasu</span>
+</div>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white transition-colors" href="#">Home</a>
+<a class="text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white transition-colors" href="#">About</a>
+<a class="text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white transition-colors" href="#">Skills</a>
+<a class="text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white transition-colors" href="#">Projects</a>
+<a class="text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white transition-colors" href="#">Experience</a>
+<a class="text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white transition-colors" href="#">Contact</a>
+</nav>
+<button class="bg-white text-black px-6 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white/90 transition-all cursor-pointer" id="open-resume-nav">
+        View Resume
+    </button>
+</header>
+<main class="relative w-full h-screen overflow-hidden cursor-none">
+<!-- Layer 1: Base Portrait (Human) -->
+<div class="absolute inset-0 bg-[#0A0A0A] flex items-center justify-center">
+<img alt="Mugilarasu Base" class="w-full h-full object-cover opacity-60 scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgABcPxGx77cuIN_cuCKQrca71HS3ygtvq56QJSxEBsCsTeS72gqE8_7WCCy-j74HiFj-saRXG5-3_6HYrokxlnYGY3SL5_Mc4wl0D-Ov58RukS90PG8omaErPWw8F4JSRqDhx5ZjwOEcRAgMwmqSGH2xXbj9g9rxRulS39TzsNg4Q8tQRyGy0hruEiVJ8hrDRCtLzhSRUABpvO75WuPBP9makFNTvhvNyvWO6fiO9pZTTE6NV1_34aDo51DstlI6zsa8Ej99PDV0"/>
+</div>
+<!-- Layer 2: Reveal Portrait (Tech) -->
+<div class="mask-container absolute inset-0 bg-[#000] flex items-center justify-center overflow-hidden">
+<img alt="Mugilarasu Tech" class="w-full h-full object-cover scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWP5hOsUFvRAQc4BAdXxLG5p2sWjDLiwph-XLJrrUMATC-GFQzhMllVJNTwzqPphWzQXT9OetgVV8zDiYxUjQZyfMVZLgtou8jAdmSssQipDsDMA3DR3PAmY8Sk3BfEvX9W8IiSAMeIkm07I2Nrl5Q3uwp4H8GnIIWMAAA9ObQR61ijqw4AYZClryqgNrWz6-6CwvOAaJubE26ebw0Uly2rvAhUZmybHvIP7rzEXy3iAJ_JsGufB4e7T1zs16Z_iUagLeM8X_txbY"/>
+</div>
+<!-- Layer 3: Technical Blueprint Overlay -->
+<div class="absolute inset-0 blueprint-grid pointer-events-none opacity-20"></div>
+<!-- Layer 4: Content -->
+<div class="relative z-10 w-full h-full flex flex-col justify-center px-6 md:px-margin-desktop pointer-events-none">
+<div class="max-w-5xl">
+<h1 class="font-display text-[clamp(40px,12vw,140px)] leading-[0.85] font-extrabold tracking-tighter uppercase reveal-transition opacity-0 translate-y-10" id="hero-heading">
+                Hi, I'm<br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/80 to-white/40">Mugilarasu</span>
+</h1>
+<div class="mt-12 max-w-xl reveal-transition stagger-1 opacity-0 translate-y-10" id="hero-sub">
+<p class="text-[10px] font-mono uppercase tracking-[0.5em] text-white/40 mb-6 flex items-center gap-4">
+<span class="w-12 h-px bg-white/20"></span>
+                    Software Architect &amp; AI Developer
+                </p>
+<p class="text-lg md:text-xl text-white/60 leading-relaxed font-light mb-10">
+                    Engineering modern digital experiences through the intersection of advanced AI and robust software architecture.
+                </p>
+<div class="flex flex-wrap gap-6 pointer-events-auto">
+<button class="group flex items-center gap-4 bg-white text-black px-10 py-5 text-xs font-bold uppercase tracking-[0.2em] transition-all hover:pr-14 hover:bg-white/90" id="open-resume-hero">
+                        View Resume
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+<button class="px-10 py-5 text-xs font-bold uppercase tracking-[0.2em] border border-white/20 hover:border-white transition-colors">
+                        Explore Work
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Custom Cursor -->
+<div class="fixed w-16 h-16 border border-white/30 rounded-full pointer-events-none z-[100] flex items-center justify-center transition-transform duration-100 ease-out" id="cursor-follower">
+<div class="w-1 h-1 bg-white rounded-full"></div>
+</div>
+</main>
+<!-- Interactive Resume Modal -->
+<div class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/90 backdrop-blur-xl px-4 py-8 overflow-y-auto" id="resume-modal">
+<div class="w-full max-w-[900px] bg-white text-on-surface rounded-sm shadow-2xl relative flex flex-col transition-all duration-500 scale-95 opacity-0" id="resume-modal-content">
+<!-- Modal Controls -->
+<div class="no-print sticky top-0 z-[10] w-full bg-white/90 backdrop-blur-md border-b border-outline-variant/30 flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+<span class="text-[10px] font-mono font-bold uppercase tracking-widest text-primary">Digital Resume v3.0</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 bg-brand-orange hover:bg-brand-orange/90 text-white px-5 py-2 text-[10px] font-bold uppercase tracking-wider transition-all shadow-lg shadow-brand-orange/20 cursor-pointer" onclick="window.print()">
+<span class="material-symbols-outlined text-[16px]">print</span>
+                    Download PDF Copy
+                </button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="close-resume">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Resume Content -->
+<div class="p-8 md:p-14 font-display text-on-surface bg-white">
+<!-- Header -->
+<div class="flex flex-col md:flex-row items-center md:items-start gap-10 pb-10 border-b border-outline-variant/30 mb-10">
+<img alt="Mugilarasu" class="w-32 h-32 object-cover rounded-sm border border-outline-variant/50 shadow-sm grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf7wuI_PH0zukmRTwuPkfP55kZNZlk6N6diYAGLuAakiL2p7GEMcAzjX1EDWvJOvk7eJScSgDPNB-1KPu9uHiHnrLqF0NK85_FdOKzrL_admMCct-gR5y9DXjkXp09BX784t2pyh2_Mub0m-04F_NfriEm-FfyUBDlCZ6mUgkALx_OLTQhJ28LCExAnz8xki3cTGS7y0pwo-oOuCSIbOty5OGKixOY0eyYJtY1hAQOw5qRnoty5ZdaLjZ7jwvgtmj_SAZNJwdegTEL"/>
+<div class="text-center md:text-left">
+<h2 class="text-5xl font-extrabold tracking-tighter uppercase text-on-background">MUGILARASU</h2>
+<p class="text-brand-orange font-mono text-[11px] font-bold uppercase tracking-[0.3em] mt-4 flex items-center justify-center md:justify-start gap-3">
+<span class="w-6 h-px bg-brand-orange/40"></span>
+                        AI &amp; Software Developer
+                    </p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Main Content -->
+<div class="lg:col-span-8 space-y-12">
+<!-- Objective -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4 flex items-center gap-3">
+<span class="w-2 h-2 bg-brand-orange"></span>
+                            Professional Objective
+                        </h3>
+<p class="text-sm leading-relaxed text-on-surface-variant font-medium italic">
+                            Aspiring Startup Founder | AI &amp; Software Developer. Building innovative technology that solves real-world problems and creates meaningful impact.
+                        </p>
+</section>
+<!-- Education -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4 flex items-center gap-3">
+<span class="w-2 h-2 bg-brand-orange"></span>
+                            Education
+                        </h3>
+<div class="pl-5 border-l border-outline-variant">
+<h4 class="text-base font-bold text-on-background">Periyar University</h4>
+<div class="flex items-center gap-3 mt-2">
+<span class="bg-surface-container text-on-surface-variant text-[9px] font-bold font-mono px-2 py-0.5 uppercase tracking-tighter">2024 — 2026</span>
+<span class="text-sm text-on-surface font-semibold">B.Sc. Computer Science</span>
+</div>
+</div>
+</section>
+<!-- Projects -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-6 flex items-center gap-3">
+<span class="w-2 h-2 bg-brand-orange"></span>
+                            Key Engineering Projects
+                        </h3>
+<div class="space-y-8">
+<div class="group">
+<h4 class="text-base font-bold text-on-background group-hover:text-brand-orange transition-colors">Virtual Style AI</h4>
+<p class="text-xs leading-relaxed text-on-surface-variant mt-3">Developed an AI-powered virtual try-on application using deep learning models and image processing. Focused on advanced UI/UX integration and intuitive camera interaction systems.</p>
+</div>
+<div class="group">
+<h4 class="text-base font-bold text-on-background group-hover:text-brand-orange transition-colors">Interactive Hand Gesture Web App</h4>
+<p class="text-xs leading-relaxed text-on-surface-variant mt-3">Browser-based recognition system using MediaPipe and JavaScript. Enabled seamless real-time interaction to control complex web animations through spatial hand movements.</p>
+</div>
+<div class="group">
+<h4 class="text-base font-bold text-on-background group-hover:text-brand-orange transition-colors">Sangamam Multi-Vendor Platform</h4>
+<p class="text-xs leading-relaxed text-on-surface-variant mt-3">Built a scalable multi-vendor infrastructure featuring secure authentication, product lifecycle management, and a robust admin analytics dashboard.</p>
+</div>
+</div>
+</section>
+<!-- Publications -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4 flex items-center gap-3">
+<span class="w-2 h-2 bg-brand-orange"></span>
+                            Publications &amp; Vision
+                        </h3>
+<div class="bg-surface-container-low p-6 border-l-2 border-brand-orange">
+<h4 class="text-sm font-bold text-on-background leading-tight">AI Startup Vision: Intelligent Solutions for Real-World Problems [2025]</h4>
+<p class="text-[11px] leading-relaxed text-on-surface-variant mt-3 italic">A deep dive into software architecture scalability and the practical application of Machine Learning within modern startup ecosystems.</p>
+</div>
+</section>
+</div>
+<!-- Sidebar -->
+<div class="lg:col-span-4 space-y-12">
+<!-- Contact -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-5 border-b border-outline-variant pb-2">Connect</h3>
+<div class="space-y-4">
+<div>
+<label class="text-[9px] uppercase font-bold text-outline tracking-tighter">Email</label>
+<a class="block text-xs font-bold text-on-background hover:text-brand-orange transition-colors" href="mailto:mugilarasu041@gmail.com">mugilarasu041@gmail.com</a>
+</div>
+<div>
+<label class="text-[9px] uppercase font-bold text-outline tracking-tighter">Phone</label>
+<a class="block text-xs font-bold text-on-background hover:text-brand-orange transition-colors" href="tel:+918270495250">+91 8270495250</a>
+</div>
+<div>
+<label class="text-[9px] uppercase font-bold text-outline tracking-tighter">Location</label>
+<p class="text-[11px] text-on-surface-variant font-medium leading-relaxed">
+                                    1. Main Road, Korattampalaiyam,<br/>
+                                    Veeranam, Tiruvannamalai,<br/>
+                                    Tamil Nadu-606706
+                                </p>
+</div>
+</div>
+</section>
+<!-- Technical Arsenal -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-5 border-b border-outline-variant pb-2">Arsenal</h3>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-bold bg-surface-container-highest px-3 py-1.5 rounded-sm">AI Essentials</span>
+<span class="text-[10px] font-bold bg-surface-container-highest px-3 py-1.5 rounded-sm">Prompt Engineering</span>
+<span class="text-[10px] font-bold bg-surface-container-highest px-3 py-1.5 rounded-sm">Software Architecture</span>
+<span class="text-[10px] font-bold bg-surface-container-highest px-3 py-1.5 rounded-sm">Vibe Coding</span>
+<span class="text-[10px] font-bold bg-surface-container-highest px-3 py-1.5 rounded-sm">Web &amp; App Dev</span>
+</div>
+</section>
+<!-- Languages -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4 border-b border-outline-variant pb-2">Communication</h3>
+<div class="flex gap-4">
+<div class="text-center">
+<p class="text-xs font-bold text-on-background">Tamil</p>
+<p class="text-[9px] uppercase text-outline font-mono mt-1">Native</p>
+</div>
+<div class="text-center">
+<p class="text-xs font-bold text-on-background">English</p>
+<p class="text-[9px] uppercase text-outline font-mono mt-1">Fluent</p>
+</div>
+</div>
+</section>
+<!-- Interests -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4 border-b border-outline-variant pb-2">Interests</h3>
+<p class="text-[11px] text-on-surface-variant leading-loose font-medium">Book reading • Stamp collection • Social Volunteering</p>
+</section>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="fixed bottom-0 w-full px-6 md:px-margin-desktop py-6 flex flex-col md:flex-row justify-between items-center text-[10px] font-mono uppercase tracking-[0.3em] text-white/20 z-50 pointer-events-none">
+<div>© 2025 Mugilarasu S. All rights reserved.</div>
+<div class="flex gap-8 pointer-events-auto">
+<a class="hover:text-white transition-colors" href="#">LinkedIn</a>
+<a class="hover:text-white transition-colors" href="#">GitHub</a>
+<a class="hover:text-white transition-colors" href="#">Contact</a>
+</div>
+</footer>
+<script>
+    const root = document.documentElement;
+    const main = document.querySelector('main');
+    const cursorFollower = document.getElementById('cursor-follower');
+    const heroHeading = document.getElementById('hero-heading');
+    const heroSub = document.getElementById('hero-sub');
+
+    const openResumeHero = document.getElementById('open-resume-hero');
+    const openResumeNav = document.getElementById('open-resume-nav');
+    const closeResume = document.getElementById('close-resume');
+    const resumeModal = document.getElementById('resume-modal');
+    const resumeContent = document.getElementById('resume-modal-content');
+
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+    let currentRadius = 0;
+    const targetRadius = 240;
+
+    // Modal Logic
+    function showResume() {
+        resumeModal.classList.remove('hidden');
+        resumeModal.classList.add('flex');
+        document.body.classList.add('modal-open');
+        setTimeout(() => {
+            resumeContent.classList.remove('scale-95', 'opacity-0');
+            resumeContent.classList.add('scale-100', 'opacity-100');
+        }, 10);
+    }
+
+    function hideResume() {
+        resumeContent.classList.remove('scale-100', 'opacity-100');
+        resumeContent.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            resumeModal.classList.add('hidden');
+            resumeModal.classList.remove('flex');
+            document.body.classList.remove('modal-open');
+        }, 500);
+    }
+
+    openResumeHero.addEventListener('click', showResume);
+    openResumeNav.addEventListener('click', showResume);
+    closeResume.addEventListener('click', hideResume);
+    resumeModal.addEventListener('click', (e) => {
+        if (e.target === resumeModal) hideResume();
+    });
+
+    // Mask Reveal Initial Animation
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            heroHeading.classList.remove('opacity-0', 'translate-y-10');
+            heroSub.classList.remove('opacity-0', 'translate-y-10');
+            
+            const expandMask = () => {
+                currentRadius += (targetRadius - currentRadius) * 0.05;
+                root.style.setProperty('--reveal-radius', `${currentRadius}px`);
+                if (Math.abs(targetRadius - currentRadius) > 0.1) {
+                    requestAnimationFrame(expandMask);
+                }
+            };
+            expandMask();
+        }, 500);
+    });
+
+    // Mouse Tracking
+    window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+    });
+
+    // Animation Loop
+    function update() {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
+
+        root.style.setProperty('--reveal-x', `${currentX}px`);
+        root.style.setProperty('--reveal-y', `${currentY}px`);
+
+        cursorFollower.style.transform = `translate(${targetX - 32}px, ${targetY - 32}px)`;
+
+        // Image Parallax Effect
+        const xOffset = (targetX - window.innerWidth / 2) / 80;
+        const yOffset = (targetY - window.innerHeight / 2) / 80;
+        document.querySelectorAll('main img').forEach(img => {
+            img.style.transform = `scale(1.05) translate(${xOffset}px, ${yOffset}px)`;
+        });
+
+        requestAnimationFrame(update);
+    }
+    update();
+
+    // ESC to close
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !resumeModal.classList.contains('hidden')) {
+            hideResume();
+        }
+    });
+</script>
+</body></html>
